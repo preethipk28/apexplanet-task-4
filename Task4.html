@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Final Portfolio Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:Segoe UI}
+body{margin:0;background:#0f172a;color:white}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:#020617;
+  position:sticky;
+  top:0;
+}
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:bold;
+}
+.navbar a:hover{color:#38bdf8}
+.section{padding:50px 20px;text-align:center}
+h2{margin-bottom:20px}
+.about{
+  max-width:700px;
+  margin:auto;
+  line-height:1.6;
+  color:#cbd5e1;
+}
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card{
+  background:#020617;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 10px #000;
+  transition:0.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+  background:#1e293b;
+}
+.card a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  display:block;
+}
+input,button,select{
+  padding:10px;
+  margin:8px;
+  border:none;
+  border-radius:8px;
+}
+button{
+  background:#38bdf8;
+  color:white;
+  cursor:pointer;
+}
+button:hover{background:#0ea5e9}
+.todo{
+  max-width:500px;
+  margin:auto;
+}
+ul{list-style:none;padding:0}
+li{
+  background:#020617;
+  margin:10px 0;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  border-radius:8px;
+}
+li button{
+  background:red;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  color:white;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  padding:20px;
+}
+.product{
+  background:#020617;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px black;
+}
+footer{
+  background:#020617;
+  text-align:center;
+  padding:15px;
+  margin-top:30px;
+}
+@media(max-width:600px){
+  .navbar{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="navbar">
+  <h3>My Portfolio</h3>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#todo">ToDo</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+<div class="section" id="about">
+<h2>About Me</h2>
+<p class="about">
+I am a Computer Science Engineering student passionate about web development.
+This project combines HTML, CSS and JavaScript to build responsive and interactive web applications.
+</p>
+</div>
+<div class="section" id="projects">
+<h2>My Projects</h2>
+<div class="projects">
+<div class="card">
+  <a href="D:\html\Task4.html" target="_blank">Portfolio Website</a>
+</div>
+<div class="card">
+  <a href="D:\html\Task2.html" target="_blank">To-Do App with LocalStorage</a>
+</div>
+<div class="card">
+  <a href="D:\html\Task3.html" target="_blank">Quiz</a>
+</div>
+</div>
+</div>
+<div class="section" id="todo">
+<h2>To-Do List (Saved)</h2>
+<div class="todo">
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add Task</button>
+<ul id="list"></ul>
+</div>
+</div>
+<div class="section" id="products">
+<h2>Product Listing</h2>
+<select onchange="filterProducts()" id="filter">
+<option value="all">All</option>
+<option value="low">Below ₹500</option>
+<option value="high">Above ₹500</option>
+</select>
+<select onchange="sortProducts()" id="sort">
+<option value="default">Sort by Price</option>
+<option value="low">Low → High</option>
+<option value="high">High → Low</option>
+</select>
+<div class="products" id="productList"></div>
+</div>
+<div class="section" id="contact">
+<h2>Contact</h2>
+<input type="text" placeholder="Name"><br>
+<input type="email" placeholder="Email"><br>
+<button onclick="alert('Message sent successfully')">Send</button>
+</div>
+<footer>© 2026 Final Web Development Project</footer>
+<script>
+window.onload=function(){
+ showTasks();
+ showProducts();
+}
+function addTask(){
+ let t=document.getElementById("task").value.trim();
+ if(t===""){alert("Enter task");return;}
+ let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+ tasks.push(t);
+ localStorage.setItem("tasks",JSON.stringify(tasks));
+ document.getElementById("task").value="";
+ showTasks();
+}
+function showTasks(){
+ let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+ let out="";
+ tasks.forEach((t,i)=>{
+  out+=`<li>${t} <button onclick="delTask(${i})">Delete</button></li>`;
+ });
+ document.getElementById("list").innerHTML=out;
+}
+function delTask(i){
+ let tasks=JSON.parse(localStorage.getItem("tasks"));
+ tasks.splice(i,1);
+ localStorage.setItem("tasks",JSON.stringify(tasks));
+ showTasks();
+}
+let items=[
+ {name:"Headphones",price:400},
+ {name:"Shoes",price:900},
+ {name:"Watch",price:700},
+ {name:"Book",price:200}
+];
+function showProducts(arr=items){
+ let out="";
+ arr.forEach(p=>{
+   out+=`<div class="product">${p.name}<br>Price: ₹${p.price}</div>`;
+ });
+ document.getElementById("productList").innerHTML=out;
+}
+function filterProducts(){
+ let f=document.getElementById("filter").value;
+ let filtered=items;
+ if(f==="low") filtered=items.filter(p=>p.price<500);
+ if(f==="high") filtered=items.filter(p=>p.price>500);
+ showProducts(filtered);
+}
+function sortProducts(){
+ let s=document.getElementById("sort").value;
+ let sorted=[...items];
+ if(s==="low") sorted.sort((a,b)=>a.price-b.price);
+ if(s==="high") sorted.sort((a,b)=>b.price-a.price);
+ showProducts(sorted);
+}
+</script>
+</body>
+</html>
